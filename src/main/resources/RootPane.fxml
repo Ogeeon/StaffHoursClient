@@ -1,0 +1,210 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ButtonBar?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.RadioButton?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.control.ToggleGroup?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.RowConstraints?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="597.0" prefWidth="1033.0" xmlns="http://javafx.com/javafx/22" xmlns:fx="http://javafx.com/fxml/1" fx:controller="staffhours.RootPaneView">
+   <bottom>
+      <ButtonBar prefHeight="40.0" prefWidth="988.0" BorderPane.alignment="CENTER">
+        <buttons>
+            <Button fx:id="btnRevert" disable="true" mnemonicParsing="false" onAction="#handleRevertClick" text="Откатить изменения" />
+          <Button fx:id="btnSave" disable="true" mnemonicParsing="false" onAction="#handleSaveClick" text="Записать" />
+        </buttons>
+      </ButtonBar>
+   </bottom>
+   <top>
+      <GridPane BorderPane.alignment="CENTER">
+        <columnConstraints>
+          <ColumnConstraints hgrow="NEVER" maxWidth="230.0" minWidth="230.0" prefWidth="230.0" />
+            <ColumnConstraints hgrow="NEVER" maxWidth="258.0" minWidth="230.0" prefWidth="238.0" />
+            <ColumnConstraints hgrow="NEVER" maxWidth="200.0" minWidth="170.0" prefWidth="190.0" />
+          <ColumnConstraints hgrow="ALWAYS" />
+        </columnConstraints>
+        <rowConstraints>
+            <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+          <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+            <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+            <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+          <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+          <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+            <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+            <RowConstraints minHeight="10.0" prefHeight="10.0" vgrow="SOMETIMES" />
+            <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+            <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+        </rowConstraints>
+         <children>
+            <ComboBox fx:id="cbExecutors" maxWidth="1.7976931348623157E308" prefHeight="25.0" prefWidth="213.0" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+            <Label text="По исполнителю заявки:" GridPane.halignment="RIGHT" GridPane.rowIndex="1" GridPane.valignment="CENTER">
+               <GridPane.margin>
+                  <Insets right="5.0" />
+               </GridPane.margin></Label>
+            <HBox prefHeight="100.0" prefWidth="200.0" GridPane.columnIndex="1" GridPane.rowIndex="8">
+               <children>
+                  <Button fx:id="selectPrevWeek" mnemonicParsing="false" onAction="#handleSelectPrevWeek" text="&lt;" />
+                  <TextField fx:id="tfWeekDisplay" editable="false" />
+                  <Button fx:id="selectNextWeek" mnemonicParsing="false" onAction="#handleSelectNextWeek" text="&gt;" />
+               </children>
+            </HBox>
+            <Label text="Отображаемая неделя:" GridPane.halignment="RIGHT" GridPane.rowIndex="8" GridPane.valignment="CENTER">
+               <GridPane.margin>
+                  <Insets bottom="5.0" right="5.0" />
+               </GridPane.margin></Label>
+            <Label text="По дате создания заявки:" GridPane.halignment="RIGHT" GridPane.rowIndex="3" GridPane.valignment="CENTER">
+               <GridPane.margin>
+                  <Insets right="10.0" />
+               </GridPane.margin>
+            </Label>
+            <RadioButton fx:id="rbDtIntervalWeek" mnemonicParsing="false" onAction="#handleChangeDateFilter" selected="true" text="Неделя от текущей даты" GridPane.columnIndex="1" GridPane.rowIndex="3">
+               <toggleGroup>
+                  <ToggleGroup fx:id="tgTaskCrInterval" />
+               </toggleGroup>
+            </RadioButton>
+            <RadioButton fx:id="rbDtIntervalMonth" mnemonicParsing="false" onAction="#handleChangeDateFilter" text="Месяц от текущей даты" toggleGroup="$tgTaskCrInterval" GridPane.columnIndex="1" GridPane.rowIndex="4" />
+            <Label text="По номеру/названию заявки:" GridPane.halignment="RIGHT" GridPane.rowIndex="2" GridPane.valignment="CENTER">
+               <GridPane.margin>
+                  <Insets right="5.0" />
+               </GridPane.margin>
+            </Label>
+            <TextField fx:id="tfTaskNameFilter" onKeyReleased="#handleTaskNameFilterChange" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+            <HBox prefHeight="100.0" prefWidth="200.0" GridPane.columnIndex="1" GridPane.rowIndex="6">
+               <children>
+                  <Label text="с">
+                     <HBox.margin>
+                        <Insets right="5.0" top="5.0" />
+                     </HBox.margin>
+                  </Label>
+                  <DatePicker fx:id="dtpckStart" disable="true" onAction="#handleChangeDateFilter" prefHeight="25.0" prefWidth="100.0">
+                     <opaqueInsets>
+                        <Insets />
+                     </opaqueInsets>
+                     <HBox.margin>
+                        <Insets right="5.0" />
+                     </HBox.margin>
+                  </DatePicker>
+                  <Label text="по">
+                     <HBox.margin>
+                        <Insets right="5.0" top="5.0" />
+                     </HBox.margin>
+                  </Label>
+                  <DatePicker fx:id="dtpckEnd" disable="true" onAction="#handleChangeDateFilter" prefHeight="25.0" prefWidth="100.0" />
+               </children>
+            </HBox>
+            <RadioButton fx:id="rbDtIntervalCustom" mnemonicParsing="false" onAction="#handleChangeDateFilter" text="Интервал:" toggleGroup="$tgTaskCrInterval" GridPane.columnIndex="1" GridPane.rowIndex="5" />
+            <Label text="Отобранные заявки:" GridPane.columnIndex="2" GridPane.columnSpan="2" GridPane.halignment="CENTER">
+               <GridPane.margin>
+                  <Insets left="10.0" />
+               </GridPane.margin>
+            </Label>
+            <TableView fx:id="tblFltTasks" maxWidth="1.7976931348623157E308" GridPane.columnIndex="2" GridPane.columnSpan="2147483647" GridPane.hgrow="ALWAYS" GridPane.rowIndex="1" GridPane.rowSpan="2147483647" GridPane.vgrow="ALWAYS">
+              <columns>
+                <TableColumn fx:id="tbcFltTaskName" editable="false" maxWidth="50000.0" prefWidth="470.0" text="Название" />
+                  <TableColumn fx:id="tbcFltTaskDate" minWidth="60.0" prefWidth="90.0" text="Дата создания" />
+                <TableColumn fx:id="tbcFltHrs" editable="false" maxWidth="143.0" minWidth="60.0" prefWidth="73.0" text="Часы" />
+              </columns>
+               <GridPane.margin>
+                  <Insets bottom="5.0" left="5.0" />
+               </GridPane.margin>
+               <opaqueInsets>
+                  <Insets />
+               </opaqueInsets>
+               <columnResizePolicy>
+                  <TableView fx:constant="CONSTRAINED_RESIZE_POLICY" />
+               </columnResizePolicy>
+            </TableView>
+            <Separator prefHeight="0.0" prefWidth="420.0" GridPane.columnSpan="2" GridPane.rowIndex="7" />
+            <Label text="Отображать данные по сотруднику:" GridPane.halignment="RIGHT" GridPane.rowIndex="9">
+               <GridPane.margin>
+                  <Insets bottom="5.0" right="5.0" />
+               </GridPane.margin>
+            </Label>
+            <ComboBox fx:id="cbEmployees" maxWidth="1.7976931348623157E308" prefWidth="150.0" GridPane.columnIndex="1" GridPane.rowIndex="9">
+               <GridPane.margin>
+                  <Insets bottom="5.0" />
+               </GridPane.margin>
+            </ComboBox>
+            <Label text="Фильтры:" GridPane.columnSpan="2" GridPane.halignment="CENTER" />
+         </children>
+      </GridPane>
+   </top>
+   <padding>
+      <Insets left="5.0" right="5.0" top="5.0" />
+   </padding>
+   <center>
+      <BorderPane prefHeight="337.0" prefWidth="1001.0" BorderPane.alignment="CENTER">
+         <right>
+            <VBox spacing="10.0" BorderPane.alignment="TOP_LEFT">
+               <children>
+                  <Button fx:id="btnCloneRow" contentDisplay="GRAPHIC_ONLY" graphicTextGap="0.0" layoutX="10.0" layoutY="10.0" mnemonicParsing="false" onAction="#handleCloneRowClick" style="-fx-background-colour: transparent;" text="-&gt;">
+                     <graphic>
+                        <ImageView pickOnBounds="true" preserveRatio="true" style="-fx-background-colour: transparent;">
+                           <image>
+                              <Image url="@arrow-58-16.png" />
+                           </image>
+                        </ImageView>
+                     </graphic>
+                  </Button>
+                  <Button fx:id="btnRemoveRow" contentDisplay="GRAPHIC_ONLY" graphicTextGap="0.0" mnemonicParsing="false" onAction="#handleRemoveRowClick" style="-fx-background-colour: transparent;" text="-">
+                     <graphic>
+                        <ImageView pickOnBounds="true" preserveRatio="true" style="-fx-background-colour: transparent;">
+                           <image>
+                              <Image url="@minus-3-16.png" />
+                           </image>
+                        </ImageView>
+                     </graphic></Button>
+                  <Button fx:id="btnAddRow" contentDisplay="GRAPHIC_ONLY" graphicTextGap="0.0" layoutX="10.0" layoutY="45.0" mnemonicParsing="false" onAction="#addEmptyTSRV" style="-fx-background-colour: transparent;" text="+">
+                     <graphic>
+                        <ImageView pickOnBounds="true" preserveRatio="true" style="-fx-background-colour: transparent;">
+                           <image>
+                              <Image url="@plus-2-16.png" />
+                           </image>
+                        </ImageView>
+                     </graphic>
+                  </Button>
+               </children>
+               <opaqueInsets>
+                  <Insets />
+               </opaqueInsets>
+               <BorderPane.margin>
+                  <Insets top="25.0" />
+               </BorderPane.margin>
+            </VBox>
+         </right>
+         <center>
+            <TableView fx:id="tblTimesheet" editable="true" prefHeight="200.0" prefWidth="200.0" BorderPane.alignment="CENTER">
+              <columns>
+                <TableColumn fx:id="tbcExecutor" maxWidth="260.0" minWidth="130.0" prefWidth="130.0" text="Исполнитель" />
+                  <TableColumn fx:id="tbcTaskName" text="Заявка" />
+                  <TableColumn fx:id="tbcHr1" maxWidth="60.0" minWidth="60.0" prefWidth="60.0" text="Пн." />
+                  <TableColumn fx:id="tbcHr2" maxWidth="60.0" minWidth="60.0" prefWidth="60.0" text="Вт." />
+                  <TableColumn fx:id="tbcHr3" maxWidth="60.0" minWidth="60.0" prefWidth="60.0" text="Ср." />
+                  <TableColumn fx:id="tbcHr4" maxWidth="60.0" minWidth="60.0" prefWidth="60.0" text="Чт." />
+                  <TableColumn fx:id="tbcHr5" maxWidth="60.0" minWidth="60.0" prefWidth="60.0" text="Пт." />
+                  <TableColumn fx:id="tbcHr6" maxWidth="60.0" minWidth="60.0" prefWidth="60.0" text="Сб." />
+                  <TableColumn fx:id="tbcHr7" maxWidth="60.0" minWidth="60.0" prefWidth="60.0" text="Вс." />
+              </columns>
+               <columnResizePolicy>
+                  <TableView fx:constant="CONSTRAINED_RESIZE_POLICY" />
+               </columnResizePolicy>
+            </TableView>
+         </center>
+      </BorderPane>
+   </center>
+</BorderPane>
